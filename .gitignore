@@ -1,0 +1,8 @@
+# Hugo build output (managed as a separate git repo for GitHub Pages master branch)
+/public/
+/resources/
+/.hugo_build.lock
+
+# macOS metadata
+.DS_Store
+**/.DS_Store
