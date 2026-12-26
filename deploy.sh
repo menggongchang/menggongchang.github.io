@@ -9,7 +9,7 @@ if [ -d public ]; then
 fi
 
 # Build the project.
-hugo -t even
+hugo -t even --minify
 
 # Go to public folder
 cd public

@@ -1,0 +1,22 @@
+<div class="ob-footer-inner">
+  <div class="ob-footer-brand">
+    <span class="ob-footer-title">{{ .Site.Params.logoTitle | default .Site.Title }}</span>
+    <span class="ob-footer-note">记录技术、生活与思考</span>
+  </div>
+  <div class="ob-footer-links">
+    {{- range $name, $path := .Site.Params.social }}
+      {{- if $path }}
+        {{- $realName := slicestr $name 2 }}
+        <a href="{{ $path | safeURL }}" class="iconfont icon-{{ $realName }}" title="{{ $realName }}" aria-label="{{ $realName }}"></a>
+      {{- end }}
+    {{- end }}
+    {{- with .Site.Home.OutputFormats.Get "RSS" }}
+      <a href="{{ .RelPermalink }}" type="application/rss+xml" class="iconfont icon-rss" title="RSS" aria-label="RSS"></a>
+    {{- end }}
+  </div>
+  <div class="ob-footer-meta">
+    &copy; {{ .Site.Params.since }} – {{ now.Format "2006" }} {{ .Site.Params.author.name | default .Site.Title }}
+    <span class="ob-footer-dot">·</span>
+    Built with <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a>
+  </div>
+</div>

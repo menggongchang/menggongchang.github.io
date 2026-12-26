@@ -1,0 +1,78 @@
+{{ define "content" -}}
+  <article class="post ob-article">
+    <header class="post-header ob-article-head">
+      <div class="ob-article-kicker">
+        {{- with .Params.categories -}}
+          {{- range $i, $c := . -}}
+            {{- if $i }}<span class="ob-sep">·</span>{{ end -}}
+            <a href="{{ "categories" | relLangURL }}/{{ $c | urlize }}/">{{ $c }}</a>
+          {{- end -}}
+        {{- end -}}
+        <span class="ob-sep">·</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <span class="ob-sep">·</span>
+        <span>{{ .ReadingTime }} 分钟阅读</span>
+      </div>
+      <h1 class="post-title ob-article-title">{{ .Title }}</h1>
+      {{- with .Description }}
+        <p class="ob-article-desc">{{ . }}</p>
+      {{- end }}
+      <div class="post-meta ob-article-meta">
+        {{- with .Params.author }}
+          <span class="ob-author">作者：{{ . }}</span>
+        {{- end }}
+        {{- with .Params.tags }}
+          <div class="ob-article-tags">
+            {{- range . -}}
+              <a href="{{ "tags" | relLangURL }}/{{ . | urlize }}/">#{{ . }}</a>
+            {{- end -}}
+          </div>
+        {{- end }}
+      </div>
+    </header>
+
+    {{- $showToc := and .TableOfContents (or .Params.toc (and .Site.Params.toc (ne .Params.toc false))) }}
+    {{- if $showToc }}
+      <details class="ob-toc">
+        <summary>目录</summary>
+        <div class="ob-toc-content">{{ .TableOfContents }}</div>
+      </details>
+    {{- end }}
+
+    {{- partial "post/outdated-info-warning.html" . -}}
+
+    <div class="post-content ob-prose">
+      {{ .Content }}
+    </div>
+
+    {{- partial "post/copyright.html" . -}}
+    {{- partial "post/reward.html" . -}}
+
+    <footer class="post-footer ob-post-footer">
+      {{ with .Params.tags -}}
+        <div class="post-tags ob-post-tags">
+          {{ range . -}}
+            <a href="{{ "tags" | relLangURL }}/{{ . | urlize }}/">{{ . }}</a>
+          {{ end -}}
+        </div>
+      {{- end -}}
+
+      <nav class="post-nav ob-post-nav">
+        {{ with .NextInSection -}}
+          <a class="prev" href="{{ .RelPermalink }}">
+            <span class="ob-nav-label">← 上一篇</span>
+            <span class="prev-text nav-default">{{ .Title }}</span>
+            <span class="prev-text nav-mobile">{{ T "prevPost" }}</span>
+          </a>
+        {{- end }}
+        {{ with .PrevInSection -}}
+          <a class="next" href="{{ .RelPermalink }}">
+            <span class="ob-nav-label">下一篇 →</span>
+            <span class="next-text nav-default">{{ .Title }}</span>
+            <span class="next-text nav-mobile">{{ T "nextPost" }}</span>
+          </a>
+        {{- end }}
+      </nav>
+    </footer>
+  </article>
+{{- end -}}

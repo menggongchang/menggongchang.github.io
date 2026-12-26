@@ -1,0 +1,4 @@
+<!-- Lightweight theme script only: no jQuery, slideout or fancybox required -->
+{{ range .Site.Params.customJS -}}
+  <script src="{{ "/js/" | relURL }}{{ . }}"></script>
+{{ end }}

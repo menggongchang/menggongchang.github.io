@@ -1,0 +1,22 @@
+{{ $page := .page }}
+{{ $size := .size | default "mini" }}
+{{ $cat := "随记" }}
+{{ with $page.Params.categories }}{{ $cat = index . 0 }}{{ end }}
+{{ $tones := dict
+  "网络" "ocean"
+  "数据库" "rust"
+  "Java" "amber"
+  "Linux" "teal"
+  "操作系统" "teal"
+  "面试" "plum"
+  "中文" "olive"
+  "生活" "olive"
+  "总结" "plum"
+}}
+{{ $tone := index $tones $cat | default "teal" }}
+<div class="ob-book ob-book--{{ $tone }} ob-book--{{ $size }}" aria-hidden="true">
+  <span class="ob-book-pattern"></span>
+  <span class="ob-book-top"><span>{{ $cat }}</span><span>Oil · Book</span></span>
+  <span class="ob-book-title">{{ $page.Title }}</span>
+  <span class="ob-book-author">梦工厂</span>
+</div>

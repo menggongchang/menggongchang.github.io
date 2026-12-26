@@ -1,0 +1,49 @@
+{{- define "content" -}}
+<section id="timeline" class="ob-timeline" aria-labelledby="timeline-heading">
+  <h1 id="timeline-heading" class="ob-sr-only">{{ .Site.Title }} 最新内容时间线</h1>
+  {{- $paginator := .Paginate (where (where .Site.RegularPages "Type" "post") ".Params.hiddenfromhomepage" "!=" true) }}
+  {{- range $paginator.Pages.GroupByDate "2006 · 01 月" }}
+    <div class="ob-month">
+      <h2 class="ob-month-label">{{ .Key }}</h2>
+      <div class="ob-feed">
+        {{- range .Pages }}
+          {{- $excerpt := .Description | default (.Summary | plainify | htmlUnescape) }}
+          <a class="ob-entry" href="{{ .RelPermalink }}">
+            <time class="ob-date" datetime="{{ .Date.Format "2006-01-02" }}" title="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+            <span class="ob-dot-col" aria-hidden="true"><span class="ob-dot"></span></span>
+            <div class="ob-entry-body">
+              <div class="ob-cover-slot" aria-hidden="true">
+                {{ partial "book-cover.html" (dict "page" . "size" "mini") }}
+              </div>
+              <div class="ob-entry-text">
+                <div class="ob-meta-row">
+                  {{ with .Params.categories }}
+                    <span class="ob-tag">{{ index . 0 }}</span>
+                  {{ end }}
+                  <span class="ob-read-time">{{ .ReadingTime }} 分钟阅读</span>
+                </div>
+                <h3 class="ob-entry-title">{{ .Title }}</h3>
+                <p class="ob-excerpt">{{ $excerpt | replaceRE "\\s+" " " | truncate 150 }}</p>
+              </div>
+            </div>
+          </a>
+        {{- end }}
+      </div>
+    </div>
+  {{- end }}
+  <nav class="ob-pagination pagination" aria-label="分页">
+    {{ with $paginator.Prev -}}
+      <a class="prev" href="{{ .URL }}">
+        <span class="ob-page-arrow">←</span>
+        <span class="prev-text">{{ T "prevPage" }}</span>
+      </a>
+    {{- end }}
+    {{ with $paginator.Next -}}
+      <a class="next" href="{{ .URL }}">
+        <span class="next-text">{{ T "nextPage" }}</span>
+        <span class="ob-page-arrow">→</span>
+      </a>
+    {{- end }}
+  </nav>
+</section>
+{{- end -}}
