@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>页分裂 on 梦工厂</title>
+		<link>https://menggongchang.github.io/tags/%E9%A1%B5%E5%88%86%E8%A3%82/</link>
+		<description>Recent content in 页分裂 on 梦工厂</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 27 Nov 2026 18:11:23 +0800</lastBuildDate>
+		
+			<atom:link href="https://menggongchang.github.io/tags/%E9%A1%B5%E5%88%86%E8%A3%82/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>B&#43;树分裂机制</title>
+				<link>https://menggongchang.github.io/post/b-plus-tree-split/</link>
+				<pubDate>Fri, 27 Nov 2026 18:11:23 +0800</pubDate>
+				<guid>https://menggongchang.github.io/post/b-plus-tree-split/</guid>
+				<description>在 InnoDB 的 B+ 树索引里，页分裂发生在最右侧还是中间，取决于插入的主键是递增还是随机。这个交互动画把两种插入顺序放在一起对比，实时显示叶子页数、分裂次数、填充率与搬移的旧记录数。</description>
+			</item>
+	</channel>
+</rss>

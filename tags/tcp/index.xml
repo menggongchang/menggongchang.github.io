@@ -1,24 +1,24 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>TCP on 梦工厂</title>
-    <link>http://localhost:1313/tags/tcp/</link>
-    <description>Recent content in TCP on 梦工厂</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en</language>
-    <lastBuildDate>Thu, 28 Feb 2019 23:02:36 +0800</lastBuildDate>
-    
-	<atom:link href="http://localhost:1313/tags/tcp/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>TCP协议</title>
-      <link>http://localhost:1313/post/tcp%E5%8D%8F%E8%AE%AE/</link>
-      <pubDate>Thu, 28 Feb 2019 23:02:36 +0800</pubDate>
-      
-      <guid>http://localhost:1313/post/tcp%E5%8D%8F%E8%AE%AE/</guid>
-      <description>一：基本概念 1.1 TCP介绍 TCP提供一种面向连接的、可靠的字节流服务。 TCP应用：File Transfer Protocol (FTP) and the TELNET远程登录 1.2 TCP的首部 TCP数</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>TCP on 梦工厂</title>
+		<link>https://menggongchang.github.io/tags/tcp/</link>
+		<description>Recent content in TCP on 梦工厂</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 28 Feb 2019 23:02:36 +0800</lastBuildDate>
+		
+			<atom:link href="https://menggongchang.github.io/tags/tcp/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>TCP协议</title>
+				<link>https://menggongchang.github.io/post/tcp%E5%8D%8F%E8%AE%AE/</link>
+				<pubDate>Thu, 28 Feb 2019 23:02:36 +0800</pubDate>
+				<guid>https://menggongchang.github.io/post/tcp%E5%8D%8F%E8%AE%AE/</guid>
+				<description>&lt;h1 id=&#34;一基本概念&#34;&gt;一：基本概念&lt;/h1&gt;&#xA;&lt;h2 id=&#34;11-tcp介绍&#34;&gt;1.1 TCP介绍&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;TCP提供一种面向连接的、可靠的字节流服务。&lt;/li&gt;&#xA;&lt;li&gt;TCP应用：File Transfer Protocol (FTP) and the TELNET远程登录&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;12-tcp的首部&#34;&gt;1.2 TCP的首部&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;TCP数据在IP数据报中的封装&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://menggongchang.github.io/NetWork/TCP%E6%95%B0%E6%8D%AE%E5%9C%A8IP%E6%95%B0%E6%8D%AE%E6%8A%A5%E4%B8%AD%E7%9A%84%E5%B0%81%E8%A3%85.png&#34; alt=&#34;TCP数据在IP数据报中的封装&#34;&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;TCP包首部&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://menggongchang.github.io/NetWork/TCP%E5%8C%85%E9%A6%96%E9%83%A8.png&#34; alt=&#34;TCP包首部&#34;&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+	</channel>
 </rss>

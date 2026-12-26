@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style>
+<title>B+树分裂机制</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root{
+    --bg:#eef1ee;
+    --surface:#ffffff;
+    --surface-2:#e3e8e4;
+    --ink:#1b2220;
+    --ink-muted:rgba(27,34,32,.62);
+    --border:rgba(27,34,32,.16);
+    --accent-seq:#a85a1b;
+    --accent-seq-soft:#f1dcc2;
+    --accent-rand:#79345f;
+    --accent-rand-soft:#ecd9e5;
+    --shadow: 0 1px 2px rgba(20,24,22,.05), 0 8px 24px rgba(20,24,22,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#121613;
+      --surface:#191f1c;
+      --surface-2:#212824;
+      --ink:#e7ece8;
+      --ink-muted:rgba(231,236,232,.62);
+      --border:rgba(231,236,232,.16);
+      --accent-seq:#e2934c;
+      --accent-seq-soft:rgba(226,147,76,.16);
+      --accent-rand:#cb84ac;
+      --accent-rand-soft:rgba(203,132,172,.16);
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#121613;
+    --surface:#191f1c;
+    --surface-2:#212824;
+    --ink:#e7ece8;
+    --ink-muted:rgba(231,236,232,.62);
+    --border:rgba(231,236,232,.16);
+    --accent-seq:#e2934c;
+    --accent-seq-soft:rgba(226,147,76,.16);
+    --accent-rand:#cb84ac;
+    --accent-rand-soft:rgba(203,132,172,.16);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+    }
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Source Serif 4", Georgia, "Songti SC", serif;
+    line-height:1.6;
+  }
+
+  .page{
+    max-width:1000px;
+    margin:0 auto;
+    padding:48px 24px 72px;
+    display:flex;
+    flex-direction:column;
+    gap:36px;
+  }
+  body.is-embed .page{
+    padding:28px 20px 32px;
+    gap:24px;
+  }
+
+  .mono{ font-family:"IBM Plex Mono", "SFMono-Regular", Menlo, monospace; }
+
+  .hero{ display:flex; flex-direction:column; gap:10px; max-width:66ch; }
+  .eyebrow{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent-seq);
+    font-weight:600;
+  }
+  h1{
+    font-family:"IBM Plex Mono", monospace;
+    font-weight:700;
+    font-size:clamp(28px,4vw,38px);
+    line-height:1.15;
+    margin:0;
+    text-wrap:balance;
+    letter-spacing:-.01em;
+  }
+  .lede{
+    margin:0;
+    color:var(--ink-muted);
+    font-size:17px;
+    max-width:62ch;
+  }
+
+  .controls{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:12px;
+    padding:14px 16px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    box-shadow:var(--shadow);
+  }
+  .btn{
+    appearance:none;
+    border:1px solid var(--border);
+    background:var(--surface-2);
+    color:var(--ink);
+    font-family:"IBM Plex Mono", monospace;
+    font-size:13.5px;
+    font-weight:600;
+    padding:9px 16px;
+    border-radius:7px;
+    cursor:pointer;
+    transition:transform .12s ease, opacity .15s ease, background .15s ease;
+  }
+  .btn:hover:not(:disabled){ transform:translateY(-1px); }
+  .btn:active:not(:disabled){ transform:translateY(0); }
+  .btn:disabled{ opacity:.55; cursor:not-allowed; }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--surface);
+    border-color:transparent;
+  }
+  .progress{
+    margin-left:auto;
+    font-size:13px;
+    color:var(--ink-muted);
+  }
+  .log-bar{
+    padding:12px 16px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:14px;
+    color:var(--ink-muted);
+  }
+  .k-seq{ color:var(--accent-seq); font-weight:600; }
+  .k-rand{ color:var(--accent-rand); font-weight:600; }
+
+  .panels{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:20px;
+  }
+  @media (max-width:760px){
+    .panels{ grid-template-columns:1fr; }
+    .progress{ margin-left:0; width:100%; }
+  }
+  .panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    min-width:0;
+  }
+  .panel-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .panel-title{
+    margin:0;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:16px;
+    font-weight:700;
+  }
+  .badge{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11.5px;
+    font-weight:600;
+    padding:3px 9px;
+    border-radius:999px;
+  }
+  .badge-seq{ background:var(--accent-seq-soft); color:var(--accent-seq); }
+  .badge-rand{ background:var(--accent-rand-soft); color:var(--accent-rand); }
+
+  .svg-wrap{
+    overflow-x:auto;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:8px;
+  }
+  .svg-wrap svg{ display:block; margin:0 auto; }
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:8px;
+  }
+  .stat{
+    background:var(--surface-2);
+    border-radius:8px;
+    padding:8px 10px;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .stat-label{
+    font-size:11.5px;
+    color:var(--ink-muted);
+  }
+  .stat-val{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:16px;
+    font-weight:700;
+  }
+
+  .leaf-group{ transition:transform .28s ease; }
+  .leaf-enter{ animation:leafIn .28s ease-out; }
+  .cell-flash{ animation:cellFlash .45s ease-out; }
+  @keyframes leafIn{
+    from{ opacity:0; transform:translateY(-6px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @keyframes cellFlash{
+    0%{ opacity:.35; }
+    100%{ opacity:1; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <span class="eyebrow">InnoDB B+Tree · Page Split</span>
+    <h1>递增主键 vs 随机主键</h1>
+    <p class="lede">每页最多容纳 4 条记录，共插入 16 条记录。对比顺序递增写入与随机乱序写入时，叶子页分裂的位置、填充率与旧记录搬移代价。</p>
+  </header>
+
+  <section class="controls" aria-label="模拟控制">
+    <button id="insertBtn" class="btn btn-primary" type="button">插入下一条记录</button>
+    <button id="resetBtn" class="btn" type="button">重置</button>
+    <span class="progress mono">进度：<strong id="progressText">0</strong> / 16</span>
+  </section>
+
+  <div id="logText" class="log-bar" role="status" aria-live="polite"></div>
+
+  <section class="panels" aria-label="B+树对比画布">
+    <article class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">递增主键（1 → 16）</h2>
+        <span class="badge badge-seq">尾部追加</span>
+      </div>
+      <div class="svg-wrap"><svg id="svgSeq"></svg></div>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">叶子页数</span><span id="seqPages" class="stat-val">1</span></div>
+        <div class="stat"><span class="stat-label">分裂次数</span><span id="seqSplits" class="stat-val">0</span></div>
+        <div class="stat"><span class="stat-label">平均填充率</span><span id="seqFill" class="stat-val">0%</span></div>
+        <div class="stat"><span class="stat-label">搬移的旧记录</span><span id="seqMoved" class="stat-val">0</span></div>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">随机主键（乱序 1..16）</h2>
+        <span class="badge badge-rand">中间对半分裂</span>
+      </div>
+      <div class="svg-wrap"><svg id="svgRand"></svg></div>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">叶子页数</span><span id="randPages" class="stat-val">1</span></div>
+        <div class="stat"><span class="stat-label">分裂次数</span><span id="randSplits" class="stat-val">0</span></div>
+        <div class="stat"><span class="stat-label">平均填充率</span><span id="randFill" class="stat-val">0%</span></div>
+        <div class="stat"><span class="stat-label">搬移的旧记录</span><span id="randMoved" class="stat-val">0</span></div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<script>
+(function(){
+  if(window.location.search.indexOf("embed=1") !== -1){
+    document.body.classList.add("is-embed");
+  }
+
+  var N = 16;
+  var CAP = 4;
+  var LEAF_W = 68;
+  var LEAF_H = 70;
+  var GAP = 16;
+  var MARGIN = 16;
+  var ROOT_W = 156;
+  var ROOT_H = 30;
+  var ROOT_Y = 12;
+  var LEAF_Y = 72;
+  var LINK_Y = LEAF_Y + LEAF_H / 2;
+  var VIEW_H = LEAF_Y + LEAF_H + 18;
+  var SVG_NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs){
+    var node = document.createElementNS(SVG_NS, tag);
+    if(attrs){
+      Object.keys(attrs).forEach(function(k){
+        node.setAttribute(k, attrs[k]);
+      });
+    }
+    return node;
+  }
+
+  function makeSequence(){
+    var arr = [];
+    for(var k = 1; k <= N; k++) arr.push(k);
+    return arr;
+  }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var j = a.length - 1; j > 0; j--){
+      var r = Math.floor(Math.random() * (j + 1));
+      var tmp = a[j]; a[j] = a[r]; a[r] = tmp;
+    }
+    if(a.every(function(v, idx){ return v === idx + 1; })){
+      var t = a[0]; a[0] = a[a.length - 1]; a[a.length - 1] = t;
+    }
+    return a;
+  }
+
+  function newState(){
+    return {
+      leaves: [{ id: 1, keys: [] }],
+      pageCounter: 1,
+      splits: 0,
+      moved: 0
+    };
+  }
+
+  function findLeafIndex(leaves, key){
+    for(var idx = 0; idx < leaves.length; idx++){
+      var ks = leaves[idx].keys;
+      if(ks.length === 0 || key <= ks[ks.length - 1]){
+        return idx;
+      }
+      if(idx < leaves.length - 1){
+        var nextKs = leaves[idx + 1].keys;
+        if(nextKs.length > 0 && key < nextKs[0]){
+          return idx;
+        }
+      }
+    }
+    return leaves.length - 1;
+  }
+
+  function insertKey(state, key){
+    var idx = findLeafIndex(state.leaves, key);
+    var leaf = state.leaves[idx];
+
+    if(leaf.keys.length < CAP){
+      leaf.keys.push(key);
+      leaf.keys.sort(function(a,b){ return a-b; });
+      return { type:"insert", pageId: leaf.id };
+    }
+
+    var isRightmostAppend = (idx === state.leaves.length - 1) && (key > leaf.keys[leaf.keys.length - 1]);
+    if(isRightmostAppend){
+      state.pageCounter++;
+      var appended = { id: state.pageCounter, keys: [key] };
+      state.leaves.push(appended);
+      state.splits++;
+      return { type:"split-append", oldPageId: leaf.id, newPageId: appended.id };
+    }
+
+    var originalKeys = leaf.keys.slice();
+    var combined = originalKeys.concat([key]).sort(function(a,b){ return a-b; });
+    var mid = Math.ceil(combined.length / 2);
+    var leftPart = combined.slice(0, mid);
+    var rightPart = combined.slice(mid);
+    leaf.keys = leftPart;
+
+    state.pageCounter++;
+    var newLeaf = { id: state.pageCounter, keys: rightPart };
+    state.leaves.splice(idx + 1, 0, newLeaf);
+    state.splits++;
+
+    var movedExisting = rightPart.filter(function(k){ return originalKeys.indexOf(k) !== -1; }).length;
+    state.moved += movedExisting;
+
+    return { type:"split-mid", oldPageId: leaf.id, newPageId: newLeaf.id, moved: movedExisting };
+  }
+
+  function totalWidth(leafCount){
+    var w = leafCount * LEAF_W + (leafCount - 1) * GAP + 2 * MARGIN;
+    return Math.max(w, ROOT_W + 2 * MARGIN);
+  }
+
+  function ensureDefs(svg, arrowId){
+    if(svg.querySelector("defs")) return;
+    var defs = el("defs", {});
+    var marker = el("marker", { id: arrowId, markerWidth:"8", markerHeight:"8", refX:"6", refY:"3", orient:"auto" });
+    var tri = el("path", { d:"M0,0 L6,3 L0,6 Z", style:"fill:var(--ink-muted)" });
+    marker.appendChild(tri);
+    defs.appendChild(marker);
+    svg.appendChild(defs);
+  }
+
+  function render(svg, state, lastResult, arrowId){
+    ensureDefs(svg, arrowId);
+    var leaves = state.leaves;
+    var W = totalWidth(leaves.length);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + VIEW_H);
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", VIEW_H);
+
+    var startX = Math.max(MARGIN, (W - (leaves.length * LEAF_W + (leaves.length - 1) * GAP)) / 2);
+
+    // root box
+    var rootX = W / 2 - ROOT_W / 2;
+    var root = svg.querySelector(".root-box");
+    if(!root){
+      root = el("g", { class:"root-box" });
+      var rrect = el("rect", { width:ROOT_W, height:ROOT_H, rx:5, style:"fill:var(--surface-2);stroke:var(--border)" });
+      var rtext = el("text", { x:ROOT_W/2, y:ROOT_H/2+4, "text-anchor":"middle", class:"mono", style:"font-size:11px;fill:var(--ink)" });
+      rtext.setAttribute("class", "root-label");
+      root.appendChild(rrect);
+      root.appendChild(rtext);
+      svg.appendChild(root);
+    }
+    root.setAttribute("transform", "translate(" + rootX + "," + ROOT_Y + ")");
+    root.querySelector("text").textContent = "父页 · 指向 " + leaves.length + " 个叶子页";
+
+    // remove old connecting/link lines, redraw fresh
+    Array.prototype.forEach.call(svg.querySelectorAll(".conn-line, .link-line"), function(n){ n.remove(); });
+
+    leaves.forEach(function(leaf, i){
+      var x = startX + i * (LEAF_W + GAP);
+      var leafCenterX = x + LEAF_W / 2;
+
+      // root -> leaf connector
+      var line = el("line", {
+        class:"conn-line", x1: rootX + ROOT_W/2, y1: ROOT_Y + ROOT_H,
+        x2: leafCenterX, y2: LEAF_Y,
+        style:"stroke:var(--ink-muted);stroke-width:1;opacity:.45"
+      });
+      svg.insertBefore(line, svg.querySelector(".leaf-group"));
+
+      // linked-list connector to next leaf
+      if(i < leaves.length - 1){
+        var nx = startX + (i+1) * (LEAF_W + GAP) + LEAF_W/2;
+        var ll = el("line", {
+          class:"link-line", x1: leafCenterX + LEAF_W/2 - 4, y1: LINK_Y,
+          x2: nx - LEAF_W/2 + 2, y2: LINK_Y,
+          style:"stroke:var(--ink-muted);stroke-width:1.3;opacity:.55",
+          "marker-end":"url(#" + arrowId + ")"
+        });
+        svg.appendChild(ll);
+      }
+
+      // leaf group (persistent, positioned)
+      var g = svg.querySelector('[data-page="' + leaf.id + '"]');
+      var isNew = false;
+      if(!g){
+        isNew = true;
+        g = el("g", { class:"leaf-group", "data-page": leaf.id });
+        svg.appendChild(g);
+      }
+      g.setAttribute("transform", "translate(" + x + "," + LEAF_Y + ")");
+
+      // rebuild inner visual every render
+      var inner = el("g", { class:"leaf-inner" + (isNew ? " leaf-enter" : "") });
+
+      var rect = el("rect", { width:LEAF_W, height:LEAF_H, rx:6, style:"fill:var(--surface);stroke:var(--border)" });
+      inner.appendChild(rect);
+
+      var label = el("text", { x:8, y:14, class:"mono", style:"font-size:9px;fill:var(--ink-muted)" });
+      label.textContent = "P" + leaf.id;
+      inner.appendChild(label);
+
+      var gridX = (LEAF_W - 40) / 2, gridY = 18;
+      var cellPos = [[0,0],[22,0],[0,22],[22,22]];
+      var highlightThis = lastResult && (lastResult.oldPageId === leaf.id || lastResult.newPageId === leaf.id || lastResult.pageId === leaf.id);
+
+      for(var c = 0; c < CAP; c++){
+        var cx = gridX + cellPos[c][0], cy = gridY + cellPos[c][1];
+        if(c < leaf.keys.length){
+          var flashClass = highlightThis ? " cell-flash" : "";
+          var crect = el("rect", { x:cx, y:cy, width:18, height:18, rx:3, class: flashClass.trim(),
+            style:"fill:var(--surface-2);stroke:var(--ink-muted);stroke-width:1.2" });
+          inner.appendChild(crect);
+          var ctext = el("text", { x:cx+9, y:cy+12.5, "text-anchor":"middle", class:"mono" + flashClass, style:"font-size:9.5px;fill:var(--ink);font-weight:600" });
+          ctext.textContent = leaf.keys[c];
+          inner.appendChild(ctext);
+        } else {
+          var erect = el("rect", { x:cx, y:cy, width:18, height:18, rx:3, style:"fill:none;stroke:var(--ink-muted);stroke-width:1;stroke-dasharray:2,2;opacity:.6" });
+          inner.appendChild(erect);
+        }
+      }
+
+      var old = g.querySelector(".leaf-inner");
+      if(old) g.removeChild(old);
+      g.appendChild(inner);
+    });
+  }
+
+  function fmtPct(state){
+    var used = 0;
+    state.leaves.forEach(function(l){ used += l.keys.length; });
+    var cap = state.leaves.length * CAP;
+    return cap ? Math.round((used / cap) * 1000) / 10 : 0;
+  }
+
+  function describe(result, key){
+    if(result.type === "insert") return key + " 插入 P" + result.pageId + "，页未满，直接落位";
+    if(result.type === "split-append") return key + " 落在最右叶子页 P" + result.oldPageId + "（已满）→ 直接追加新页 P" + result.newPageId + "，旧页数据不动";
+    return key + " 落在中间叶子页 P" + result.oldPageId + "（已满）→ 对半分裂出 P" + result.newPageId + "，搬移 " + result.moved + " 条旧记录";
+  }
+
+  // ---- wiring ----
+  var svgSeq = document.getElementById("svgSeq");
+  var svgRand = document.getElementById("svgRand");
+  var insertBtn = document.getElementById("insertBtn");
+  var resetBtn = document.getElementById("resetBtn");
+  var progressText = document.getElementById("progressText");
+  var logText = document.getElementById("logText");
+
+  var seqOrder, randOrder, seqState, randState, i;
+
+  function updateStats(){
+    document.getElementById("seqPages").textContent = seqState.leaves.length;
+    document.getElementById("seqSplits").textContent = seqState.splits;
+    document.getElementById("seqFill").textContent = fmtPct(seqState) + "%";
+    document.getElementById("seqMoved").textContent = seqState.moved;
+
+    document.getElementById("randPages").textContent = randState.leaves.length;
+    document.getElementById("randSplits").textContent = randState.splits;
+    document.getElementById("randFill").textContent = fmtPct(randState) + "%";
+    document.getElementById("randMoved").textContent = randState.moved;
+  }
+
+  function setup(){
+    seqOrder = makeSequence();
+    randOrder = shuffle(makeSequence());
+    seqState = newState();
+    randState = newState();
+    i = 0;
+    while(svgSeq.firstChild) svgSeq.removeChild(svgSeq.firstChild);
+    while(svgRand.firstChild) svgRand.removeChild(svgRand.firstChild);
+    render(svgSeq, seqState, null, "arrow-seq");
+    render(svgRand, randState, null, "arrow-rand");
+    updateStats();
+    progressText.textContent = "0";
+    logText.textContent = "点击“插入下一条记录”开始模拟，每次同时往两棵树各插入一条。";
+    insertBtn.disabled = false;
+    insertBtn.textContent = "插入下一条记录";
+  }
+
+  function doInsert(){
+    if(i >= N) return;
+    var seqKey = seqOrder[i], randKey = randOrder[i];
+    var rSeq = insertKey(seqState, seqKey);
+    var rRand = insertKey(randState, randKey);
+    render(svgSeq, seqState, rSeq, "arrow-seq");
+    render(svgRand, randState, rRand, "arrow-rand");
+    updateStats();
+    i++;
+    progressText.textContent = String(i);
+    logText.innerHTML = "第 " + i + " 次插入 — 递增侧：<span class=\"k-seq\">" + describe(rSeq, seqKey) + "</span>；随机侧：<span class=\"k-rand\">" + describe(rRand, randKey) + "</span>。";
+    if(i >= N){
+      insertBtn.disabled = true;
+      insertBtn.textContent = "已插满 16 条 · 点右侧重置再玩一次";
+    }
+  }
+
+  insertBtn.addEventListener("click", doInsert);
+  resetBtn.addEventListener("click", setup);
+
+  setup();
+})();
+</script>
+
+</body></html>

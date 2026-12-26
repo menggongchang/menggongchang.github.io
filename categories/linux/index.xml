@@ -1,24 +1,24 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Linux on 梦工厂</title>
-    <link>http://localhost:1313/categories/linux/</link>
-    <description>Recent content in Linux on 梦工厂</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en</language>
-    <lastBuildDate>Mon, 04 Mar 2019 22:32:23 +0800</lastBuildDate>
-    
-	<atom:link href="http://localhost:1313/categories/linux/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>Linux系统</title>
-      <link>http://localhost:1313/post/linux%E7%B3%BB%E7%BB%9F/</link>
-      <pubDate>Mon, 04 Mar 2019 22:32:23 +0800</pubDate>
-      
-      <guid>http://localhost:1313/post/linux%E7%B3%BB%E7%BB%9F/</guid>
-      <description>一：进程 - 当我谈 scheduling 时我在谈什么？ - 谈谈调度 - Linux O(1) 二：内存 2.1 地址空间 2.1.1 Linux进程地址空间 代码段 .txt：编译后的机器指令，内存共享； 数据段</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Linux on 梦工厂</title>
+		<link>https://menggongchang.github.io/categories/linux/</link>
+		<description>Recent content in Linux on 梦工厂</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 04 Mar 2019 22:32:23 +0800</lastBuildDate>
+		
+			<atom:link href="https://menggongchang.github.io/categories/linux/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Linux系统</title>
+				<link>https://menggongchang.github.io/post/linux%E7%B3%BB%E7%BB%9F/</link>
+				<pubDate>Mon, 04 Mar 2019 22:32:23 +0800</pubDate>
+				<guid>https://menggongchang.github.io/post/linux%E7%B3%BB%E7%BB%9F/</guid>
+				<description>&lt;h1 id=&#34;一进程&#34;&gt;一：进程&lt;/h1&gt;&#xA;&lt;p&gt;![linux schedule](/Linux/linux schedule.jpeg)&lt;/p&gt;&#xA;&lt;p&gt;- &lt;a href=&#34;https://zhuanlan.zhihu.com/p/33389178&#34;&gt;当我谈 scheduling 时我在谈什么？&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;- &lt;a href=&#34;https://zhuanlan.zhihu.com/p/33461281&#34;&gt;谈谈调度 - Linux O(1)&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h1 id=&#34;二内存&#34;&gt;二：内存&lt;/h1&gt;&#xA;&lt;h2 id=&#34;21-地址空间&#34;&gt;2.1 地址空间&lt;/h2&gt;&#xA;&lt;h3 id=&#34;211-linux进程地址空间&#34;&gt;2.1.1 Linux进程地址空间&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://menggongchang.github.io/Linux/Linux%E8%BF%9B%E7%A8%8B%E5%9C%B0%E5%9D%80%E7%A9%BA%E9%97%B4.png&#34; alt=&#34;Linux虚拟内存空间&#34;&gt;&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;code&gt;代码段 .txt&lt;/code&gt;：编译后的机器指令，内存共享；&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;code&gt;数据段 .data&lt;/code&gt;：初始化了的全局变量和局部静态变量；&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;code&gt;BSS段 .bss&lt;/code&gt;：未初始化的全局变量和局部静态变量；（记录大小总和，预留位置，文件中不占空间）&lt;/p&gt;&#xA;&lt;p&gt;BSS段在目标文件和可执行文件中不占用空间，但是在装载时占用地址空间，链接时分配虚拟空间。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Heap：程序动态分配的内存区域；&lt;/p&gt;&#xA;&lt;p&gt;程序向操作系统申请一块适当大小的堆空间，然后由程序自己管理这块堆空间，具体来讲，管理堆空间分配的往往是程序的运行时库。&lt;/p&gt;&#xA;&lt;p&gt;运行库相当于是向操作系统批发了一块较大的堆空间，然后零售给程序用。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;mmap()作用就是向操作系统申请一段虚拟地址空间&lt;/strong&gt;，这块虚拟地址空间可以映射到某个文件(最初的作用)，如果不将地址映射到某个文件时，这块空间为匿名空间，可以拿来作为堆空间。&lt;/p&gt;&#xA;&lt;p&gt;**malloc()**处理用户的空间请求：对于小于128KB的请求时，在现有堆空间中分配；对于大于128KB的请求时，会使用mmap()函数分配一块匿名空间，然后在这个匿名空间中为用户分配空间。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;动态链接库映射区：用于映射装载的动态链接库；&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;code&gt;Stack&lt;/code&gt;：维护函数调用的上下文；&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;code&gt;内核区&lt;/code&gt;。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+	</channel>
 </rss>

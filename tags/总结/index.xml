@@ -1,51 +1,45 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>总结 on 梦工厂</title>
-    <link>http://localhost:1313/tags/%E6%80%BB%E7%BB%93/</link>
-    <description>Recent content in 总结 on 梦工厂</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en</language>
-    <lastBuildDate>Thu, 07 Mar 2019 16:26:38 +0800</lastBuildDate>
-    
-	<atom:link href="http://localhost:1313/tags/%E6%80%BB%E7%BB%93/index.xml" rel="self" type="application/rss+xml" />
-    
-    
-    <item>
-      <title>校招之路：2018-2019</title>
-      <link>http://localhost:1313/post/%E5%85%B3%E4%BA%8E%E6%A0%A1%E6%8B%9B2018-2019/</link>
-      <pubDate>Thu, 07 Mar 2019 16:26:38 +0800</pubDate>
-      
-      <guid>http://localhost:1313/post/%E5%85%B3%E4%BA%8E%E6%A0%A1%E6%8B%9B2018-2019/</guid>
-      <description>2018 实习 1. 字节跳动：通过 岗位：北京，商业产品 - 客户增长 - Java后台开发 2018.03.23，预约面试时间 2018.03.28，三面技术+HR</description>
-    </item>
-    
-    <item>
-      <title>Linux系统</title>
-      <link>http://localhost:1313/post/linux%E7%B3%BB%E7%BB%9F/</link>
-      <pubDate>Mon, 04 Mar 2019 22:32:23 +0800</pubDate>
-      
-      <guid>http://localhost:1313/post/linux%E7%B3%BB%E7%BB%9F/</guid>
-      <description>一：进程 - 当我谈 scheduling 时我在谈什么？ - 谈谈调度 - Linux O(1) 二：内存 2.1 地址空间 2.1.1 Linux进程地址空间 代码段 .txt：编译后的机器指令，内存共享； 数据段</description>
-    </item>
-    
-    <item>
-      <title>TCP/IP协议栈</title>
-      <link>http://localhost:1313/post/tcpip%E5%8D%8F%E8%AE%AE%E6%A0%88/</link>
-      <pubDate>Sat, 02 Mar 2019 20:50:23 +0800</pubDate>
-      
-      <guid>http://localhost:1313/post/tcpip%E5%8D%8F%E8%AE%AE%E6%A0%88/</guid>
-      <description>学习资料 理解 互联网协议入门（一） 互联网协议入门（二） RFC A TCP/IP Tutorial 介绍了数据从主机A传输到主机B过程中涉及的关键概念，简洁明了，图文并茂。 书籍 图解</description>
-    </item>
-    
-    <item>
-      <title>TCP协议</title>
-      <link>http://localhost:1313/post/tcp%E5%8D%8F%E8%AE%AE/</link>
-      <pubDate>Thu, 28 Feb 2019 23:02:36 +0800</pubDate>
-      
-      <guid>http://localhost:1313/post/tcp%E5%8D%8F%E8%AE%AE/</guid>
-      <description>一：基本概念 1.1 TCP介绍 TCP提供一种面向连接的、可靠的字节流服务。 TCP应用：File Transfer Protocol (FTP) and the TELNET远程登录 1.2 TCP的首部 TCP数</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>总结 on 梦工厂</title>
+		<link>https://menggongchang.github.io/tags/%E6%80%BB%E7%BB%93/</link>
+		<description>Recent content in 总结 on 梦工厂</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 07 Mar 2019 16:26:38 +0800</lastBuildDate>
+		
+			<atom:link href="https://menggongchang.github.io/tags/%E6%80%BB%E7%BB%93/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>校招之路：2018-2019</title>
+				<link>https://menggongchang.github.io/post/%E5%85%B3%E4%BA%8E%E6%A0%A1%E6%8B%9B2018-2019/</link>
+				<pubDate>Thu, 07 Mar 2019 16:26:38 +0800</pubDate>
+				<guid>https://menggongchang.github.io/post/%E5%85%B3%E4%BA%8E%E6%A0%A1%E6%8B%9B2018-2019/</guid>
+				<description>&lt;h1 id=&#34;2018-实习&#34;&gt;2018 实习&lt;/h1&gt;&#xA;&lt;h2 id=&#34;1-字节跳动通过&#34;&gt;1. 字节跳动：通过&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;岗位：北京，商业产品 - 客户增长 - Java后台开发&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;2018.03.23，预约面试时间&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;2018.03.28，三面技术+HR面&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;2018.03.29，一面总监&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;一个下午4轮视频面试，身心真的很大考验～😂&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;因为算法很菜，绝没想到能拿头条的offer，很幸运免了笔试。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;实验室最晚投简历（3-16），最早拿offer。而且第一家拿了offer，后续就没有再面试了！&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+			<item>
+				<title>Linux系统</title>
+				<link>https://menggongchang.github.io/post/linux%E7%B3%BB%E7%BB%9F/</link>
+				<pubDate>Mon, 04 Mar 2019 22:32:23 +0800</pubDate>
+				<guid>https://menggongchang.github.io/post/linux%E7%B3%BB%E7%BB%9F/</guid>
+				<description>&lt;h1 id=&#34;一进程&#34;&gt;一：进程&lt;/h1&gt;&#xA;&lt;p&gt;![linux schedule](/Linux/linux schedule.jpeg)&lt;/p&gt;&#xA;&lt;p&gt;- &lt;a href=&#34;https://zhuanlan.zhihu.com/p/33389178&#34;&gt;当我谈 scheduling 时我在谈什么？&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;- &lt;a href=&#34;https://zhuanlan.zhihu.com/p/33461281&#34;&gt;谈谈调度 - Linux O(1)&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h1 id=&#34;二内存&#34;&gt;二：内存&lt;/h1&gt;&#xA;&lt;h2 id=&#34;21-地址空间&#34;&gt;2.1 地址空间&lt;/h2&gt;&#xA;&lt;h3 id=&#34;211-linux进程地址空间&#34;&gt;2.1.1 Linux进程地址空间&lt;/h3&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://menggongchang.github.io/Linux/Linux%E8%BF%9B%E7%A8%8B%E5%9C%B0%E5%9D%80%E7%A9%BA%E9%97%B4.png&#34; alt=&#34;Linux虚拟内存空间&#34;&gt;&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;code&gt;代码段 .txt&lt;/code&gt;：编译后的机器指令，内存共享；&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;code&gt;数据段 .data&lt;/code&gt;：初始化了的全局变量和局部静态变量；&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;code&gt;BSS段 .bss&lt;/code&gt;：未初始化的全局变量和局部静态变量；（记录大小总和，预留位置，文件中不占空间）&lt;/p&gt;&#xA;&lt;p&gt;BSS段在目标文件和可执行文件中不占用空间，但是在装载时占用地址空间，链接时分配虚拟空间。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;Heap：程序动态分配的内存区域；&lt;/p&gt;&#xA;&lt;p&gt;程序向操作系统申请一块适当大小的堆空间，然后由程序自己管理这块堆空间，具体来讲，管理堆空间分配的往往是程序的运行时库。&lt;/p&gt;&#xA;&lt;p&gt;运行库相当于是向操作系统批发了一块较大的堆空间，然后零售给程序用。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;mmap()作用就是向操作系统申请一段虚拟地址空间&lt;/strong&gt;，这块虚拟地址空间可以映射到某个文件(最初的作用)，如果不将地址映射到某个文件时，这块空间为匿名空间，可以拿来作为堆空间。&lt;/p&gt;&#xA;&lt;p&gt;**malloc()**处理用户的空间请求：对于小于128KB的请求时，在现有堆空间中分配；对于大于128KB的请求时，会使用mmap()函数分配一块匿名空间，然后在这个匿名空间中为用户分配空间。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;动态链接库映射区：用于映射装载的动态链接库；&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;code&gt;Stack&lt;/code&gt;：维护函数调用的上下文；&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;code&gt;内核区&lt;/code&gt;。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+			<item>
+				<title>TCP/IP协议栈</title>
+				<link>https://menggongchang.github.io/post/tcpip%E5%8D%8F%E8%AE%AE%E6%A0%88/</link>
+				<pubDate>Sat, 02 Mar 2019 20:50:23 +0800</pubDate>
+				<guid>https://menggongchang.github.io/post/tcpip%E5%8D%8F%E8%AE%AE%E6%A0%88/</guid>
+				<description>&lt;h4 id=&#34;学习资料&#34;&gt;学习资料&lt;/h4&gt;&#xA;&lt;h4 id=&#34;理解&#34;&gt;理解&lt;/h4&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;http://www.ruanyifeng.com/blog/2012/05/internet_protocol_suite_part_i.html&#34;&gt;互联网协议入门（一）&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;http://www.ruanyifeng.com/blog/2012/06/internet_protocol_suite_part_ii.html&#34;&gt;互联网协议入门（二）&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h4 id=&#34;rfc&#34;&gt;RFC&lt;/h4&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://tools.ietf.org/html/rfc1180&#34;&gt; A TCP/IP Tutorial&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;介绍了数据从主机A传输到主机B过程中涉及的关键概念，简洁明了，图文并茂。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h4 id=&#34;书籍&#34;&gt;书籍&lt;/h4&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;图解TCP/IP&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;&lt;a href=&#34;http://www.52im.net/topic-tcpipvol1.html&#34;&gt;TCP/IP详解 卷1：协议 （在线阅读）&lt;/a&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h4 id=&#34;常见面试题&#34;&gt;常见面试题&lt;/h4&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://mp.weixin.qq.com/s?__biz=MzAxOTc0NzExNg==&amp;amp;mid=2665514196&amp;amp;idx=1&amp;amp;sn=ca26d258fcc4a35fc6d9a539b7d71dd7&#34;&gt;小白科普：从输入网址到最后浏览器呈现页面内容，中间发生了什么？&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h4 id=&#34;一-tcpip-overview&#34;&gt;一 TCP/IP Overview&lt;/h4&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;网络节点的基本结构&lt;/p&gt;&#xA;&lt;p&gt;![network node](/NetWork/network node.png)&lt;/p&gt;&#xA;&lt;p&gt;The horizontal line at the bottom represents the Ethernet cable; the &amp;ldquo;o&amp;rdquo; is the transceiver.  The &amp;ldquo;*&amp;rdquo; is the IP address and the  &amp;ldquo;@&amp;rdquo; is the Ethernet address.&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;数据单元的术语&lt;/p&gt;&#xA;&lt;p&gt;Ethernet frame, IP packet, UDP datagram,TCP segment, and application message。&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;TCP/IP数据包格式&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://menggongchang.github.io/NetWork/TCPIP%E6%95%B0%E6%8D%AE%E5%8C%85%E6%A0%BC%E5%BC%8F.png&#34; alt=&#34;&#34;&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+			<item>
+				<title>TCP协议</title>
+				<link>https://menggongchang.github.io/post/tcp%E5%8D%8F%E8%AE%AE/</link>
+				<pubDate>Thu, 28 Feb 2019 23:02:36 +0800</pubDate>
+				<guid>https://menggongchang.github.io/post/tcp%E5%8D%8F%E8%AE%AE/</guid>
+				<description>&lt;h1 id=&#34;一基本概念&#34;&gt;一：基本概念&lt;/h1&gt;&#xA;&lt;h2 id=&#34;11-tcp介绍&#34;&gt;1.1 TCP介绍&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;TCP提供一种面向连接的、可靠的字节流服务。&lt;/li&gt;&#xA;&lt;li&gt;TCP应用：File Transfer Protocol (FTP) and the TELNET远程登录&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;12-tcp的首部&#34;&gt;1.2 TCP的首部&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;TCP数据在IP数据报中的封装&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://menggongchang.github.io/NetWork/TCP%E6%95%B0%E6%8D%AE%E5%9C%A8IP%E6%95%B0%E6%8D%AE%E6%8A%A5%E4%B8%AD%E7%9A%84%E5%B0%81%E8%A3%85.png&#34; alt=&#34;TCP数据在IP数据报中的封装&#34;&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;TCP包首部&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://menggongchang.github.io/NetWork/TCP%E5%8C%85%E9%A6%96%E9%83%A8.png&#34; alt=&#34;TCP包首部&#34;&gt;&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
+	</channel>
 </rss>
