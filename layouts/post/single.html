@@ -1,4 +1,15 @@
 {{ define "content" -}}
+  {{- $showToc := and .TableOfContents (or .Params.toc (and .Site.Params.toc (ne .Params.toc false))) }}
+  {{- $toc := .TableOfContents | replaceRE `id="TableOfContents"` "" | safeHTML }}
+  <div class="ob-reader-layout{{ if $showToc }} has-toc{{ end }}">
+  {{- if $showToc }}
+    <aside class="ob-toc-rail" aria-label="文章目录">
+      <nav class="ob-toc-card">
+        <div class="ob-toc-heading">目录</div>
+        <div class="ob-toc-list">{{ $toc }}</div>
+      </nav>
+    </aside>
+  {{- end }}
   <article class="post ob-article">
     <header class="post-header ob-article-head">
       <div class="ob-article-kicker">
@@ -31,11 +42,10 @@
       </div>
     </header>
 
-    {{- $showToc := and .TableOfContents (or .Params.toc (and .Site.Params.toc (ne .Params.toc false))) }}
     {{- if $showToc }}
-      <details class="ob-toc">
+      <details class="ob-toc ob-toc-mobile">
         <summary>目录</summary>
-        <div class="ob-toc-content">{{ .TableOfContents }}</div>
+        <div class="ob-toc-content">{{ $toc }}</div>
       </details>
     {{- end }}
 
@@ -75,4 +85,5 @@
       </nav>
     </footer>
   </article>
+  </div>
 {{- end -}}

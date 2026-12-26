@@ -17,6 +17,17 @@
       if (saved === "dark" || saved === "light") {
         document.documentElement.setAttribute("data-theme", saved);
       }
+      var readerFont = localStorage.getItem("ob-reader-font");
+      if (readerFont === "serif" || readerFont === "sans") {
+        document.documentElement.style.setProperty(
+          "--reader-font",
+          readerFont === "serif" ? "var(--serif)" : "var(--sans)"
+        );
+      }
+      var readerScale = parseFloat(localStorage.getItem("ob-reader-scale"));
+      if (readerScale >= 0.8 && readerScale <= 1.3) {
+        document.documentElement.style.setProperty("--reader-scale", readerScale);
+      }
     } catch (e) {}
   })();
 </script>

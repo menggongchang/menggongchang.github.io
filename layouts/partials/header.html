@@ -30,6 +30,30 @@
   </nav>
 
   <div class="ob-actions">
+    {{- if .IsPage }}
+    <div class="ob-tuner">
+      <button class="ob-icon-btn ob-tuner-trigger" type="button" data-tuner-toggle aria-label="阅读设置" aria-expanded="false" title="阅读设置">
+        <span class="ob-tuner-aa" aria-hidden="true">Aa</span>
+        <span class="ob-tuner-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="ob-tuner-panel" data-tuner-panel hidden>
+        <div class="ob-tuner-row">
+          <span class="ob-tuner-label">字体</span>
+          <div class="ob-tuner-seg" role="group" aria-label="正文字体">
+            <button type="button" data-reader-font="sans" class="is-active">无衬线</button>
+            <button type="button" data-reader-font="serif">衬线</button>
+          </div>
+        </div>
+        <div class="ob-tuner-row">
+          <span class="ob-tuner-label">字号</span>
+          <div class="ob-tuner-size">
+            <input class="ob-tuner-range" type="range" min="0.875" max="1.25" step="0.0625" value="1" data-reader-scale aria-label="正文字号">
+            <span class="ob-tuner-value" data-reader-scale-value>100%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    {{- end }}
     <button class="ob-icon-btn" type="button" data-theme-toggle aria-label="切换深浅色主题" title="切换深浅色主题">
       <span class="ob-theme-icon ob-icon-sun" aria-hidden="true">☀</span>
       <span class="ob-theme-icon ob-icon-moon" aria-hidden="true">☾</span>
