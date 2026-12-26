@@ -1,0 +1,36 @@
+{{- define "title" }}{{ T .Data.Plural }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+{{- $name := .Data.Plural -}}
+{{- $terms := .Data.Terms.ByCount -}}
+{{- $length := len $terms -}}
+{{- $isTag := eq $name "tags" -}}
+<section class="ob-terms-page" aria-labelledby="terms-heading">
+  <header class="ob-page-head">
+    <div class="ob-page-kicker">{{ if $isTag }}TAGS · 主题索引{{ else }}CATEGORIES · 内容分类{{ end }}</div>
+    <h1 id="terms-heading" class="ob-page-title">{{ if $isTag }}标签{{ else }}分类{{ end }}</h1>
+    <p class="ob-page-subtitle">
+      {{- if eq $length 0 -}}
+        暂无{{ if $isTag }}标签{{ else }}分类{{ end }}
+      {{- else -}}
+        共 {{ $length }} 个{{ if $isTag }}标签{{ else }}分类{{ end }}
+      {{- end -}}
+    </p>
+  </header>
+
+  <div class="ob-terms-card">
+    {{- if eq $length 0 }}
+      <p class="ob-terms-empty">暂时还没有内容。</p>
+    {{- else }}
+      <div class="ob-terms-list">
+        {{- range $terms }}
+          <a class="ob-term-chip" href="{{ $name | relLangURL }}/{{ .Term | urlize }}/">
+            <span class="ob-term-name">{{ if $isTag }}#{{ end }}{{ .Term }}</span>
+            <span class="ob-term-count">{{ len .Pages }}</span>
+          </a>
+        {{- end }}
+      </div>
+    {{- end }}
+  </div>
+</section>
+{{- end -}}

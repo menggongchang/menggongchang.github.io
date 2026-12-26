@@ -1,0 +1,15 @@
+{{- define "title" }}404 页面不存在 - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+<section class="ob-not-found" aria-labelledby="not-found-heading">
+  <div class="ob-not-found-card">
+    <div class="ob-page-kicker">404 · NOT FOUND</div>
+    <h1 id="not-found-heading" class="ob-not-found-title">这一页走丢了</h1>
+    <p class="ob-not-found-desc">链接可能已经更新或迁移，你可以回到首页继续浏览最新文章。</p>
+    <div class="ob-not-found-actions">
+      <a class="ob-btn-primary" href="{{ "/" | relLangURL }}">← 返回首页</a>
+      <a class="ob-btn-ghost" href="{{ "post/" | relLangURL }}">查看归档</a>
+    </div>
+  </div>
+</section>
+{{- end -}}

@@ -1,0 +1,67 @@
+{{- define "title" }}{{ T "archive" }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+{{- $paginator := .Paginate .Data.Pages.ByDate.Reverse .Site.Params.archivePaginate -}}
+<section class="ob-timeline ob-archive-page" aria-labelledby="archive-heading">
+  <header class="ob-page-head">
+    <div class="ob-page-kicker">ARCHIVE · 全部文章</div>
+    <h1 id="archive-heading" class="ob-page-title">归档</h1>
+    {{- if .Site.Params.showArchiveCount }}
+      <p class="ob-page-subtitle">共 {{ len .Data.Pages }} 篇文章，按发布时间倒序排列</p>
+    {{- end }}
+  </header>
+
+  {{- if eq (len $paginator.Pages) 0 }}
+    <div class="ob-empty-card">
+      <p>暂时还没有公开文章。</p>
+    </div>
+  {{- else }}
+    {{- range $paginator.Pages.GroupByDate "2006 年" }}
+      <div class="ob-month">
+        <h2 class="ob-month-label">{{ .Key }} · {{ len .Pages }} 篇</h2>
+        <div class="ob-feed">
+          {{- range .Pages }}
+            {{- $excerpt := .Description | default (.Summary | plainify | htmlUnescape) }}
+            <a class="ob-entry" href="{{ .RelPermalink }}">
+              <time class="ob-date" datetime="{{ .Date.Format "2006-01-02" }}" title="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+              <span class="ob-dot-col" aria-hidden="true"><span class="ob-dot"></span></span>
+              <div class="ob-entry-body">
+                <div class="ob-cover-slot" aria-hidden="true">
+                  {{ partial "book-cover.html" (dict "page" . "size" "mini") }}
+                </div>
+                <div class="ob-entry-text">
+                  <div class="ob-meta-row">
+                    {{- with .Params.categories }}
+                      <span class="ob-tag">{{ index . 0 }}</span>
+                    {{- end }}
+                    <span class="ob-read-time">{{ .ReadingTime }} 分钟阅读</span>
+                  </div>
+                  <h3 class="ob-entry-title">{{ .Title }}</h3>
+                  <p class="ob-excerpt">{{ $excerpt | replaceRE "\\s+" " " | truncate 150 }}</p>
+                </div>
+              </div>
+            </a>
+          {{- end }}
+        </div>
+      </div>
+    {{- end }}
+  {{- end }}
+
+  {{- if or $paginator.HasPrev $paginator.HasNext }}
+    <nav class="ob-pagination pagination" aria-label="分页">
+      {{ with $paginator.Prev -}}
+        <a class="prev" href="{{ .URL }}">
+          <span class="ob-page-arrow">←</span>
+          <span class="prev-text">{{ T "prevPage" }}</span>
+        </a>
+      {{- end }}
+      {{ with $paginator.Next -}}
+        <a class="next" href="{{ .URL }}">
+          <span class="next-text">{{ T "nextPage" }}</span>
+          <span class="ob-page-arrow">→</span>
+        </a>
+      {{- end }}
+    </nav>
+  {{- end }}
+</section>
+{{- end -}}

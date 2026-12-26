@@ -16,8 +16,16 @@
   </a>
 
   <nav class="ob-nav" aria-label="主导航">
+    {{- $currentPath := .RelPermalink -}}
     {{- range .Site.Menus.main }}
-      <a href="{{ .URL | safeURL }}"{{ if or ($.IsMenuCurrent "main" .) (and $.IsHome (eq .Identifier "home")) }} class="is-active"{{ end }}>{{ .Name }}</a>
+      {{- $menuURL := .URL | relLangURL -}}
+      {{- $isActive := false -}}
+      {{- if eq .Identifier "home" -}}
+        {{- $isActive = $.IsHome -}}
+      {{- else if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (hasPrefix $currentPath $menuURL) -}}
+        {{- $isActive = true -}}
+      {{- end -}}
+      <a href="{{ .URL | safeURL }}"{{ if $isActive }} class="is-active"{{ end }}>{{ .Name }}</a>
     {{- end }}
   </nav>
 
